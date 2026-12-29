@@ -1,0 +1,16 @@
+{
+  "name": "sparkorb",
+  "version": "2.0.0",
+  "description": "Household grocery prices for a vegetarian kitchen",
+  "scripts": {
+    "collect": "node scripts/collect.mjs",
+    "apply": "node scripts/apply.mjs",
+    "test": "node --test",
+    "start": "npx --yes serve public"
+  },
+  "dependencies": {
+    "cheerio": "^1.2.0"
+  },
+  "private": true,
+  "type": "module"
+}

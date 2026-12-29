@@ -1,0 +1,56 @@
+name: Sparkorb
+on:
+  schedule:
+    # Monday, Wednesday and Sunday evening, German time
+    - cron: '42 19 * * 0,1,3'
+      timezone: 'Europe/Berlin'
+  workflow_dispatch:
+    inputs:
+      action:
+        description: Leave on "refresh" to check prices now
+        type: choice
+        default: refresh
+        options: [refresh, add-price, delete-price, add-item, remove-item, add-leaflet]
+      data:
+        description: Filled in by the page; leave empty for a refresh
+        default: ''
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      ACTION: ${{ inputs.action || 'refresh' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - name: Read the stores
+        if: env.ACTION == 'refresh'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: node scripts/collect.mjs "$RUNNER_TEMP/collected.json"
+      - name: Save
+        env:
+          DATA: ${{ inputs.data }}
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git config user.name sparkorb-bot
+          git config user.email sparkorb-bot@users.noreply.github.com
+          # Several changes can arrive at once, so each try starts from the newest data
+          for n in 1 2 3 4 5 6; do
+            git fetch -q origin "$BRANCH" && git reset -q --hard "origin/$BRANCH"
+            node scripts/apply.mjs "$RUNNER_TEMP/collected.json" || exit 1
+            git add public
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Data: $ACTION"
+            git push -q origin "HEAD:$BRANCH" && exit 0
+            sleep $((n * 3))
+          done
+          exit 1
+      - name: Report stores that could not be read
+        if: env.ACTION == 'refresh'
+        run: node scripts/report.mjs "$RUNNER_TEMP/collected.json"

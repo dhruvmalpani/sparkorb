@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: sparkorb
+    runtime: static
+    staticPublishPath: ./public
+    buildCommand: 'true'
+    headers:
+      - { path: /*, name: X-Robots-Tag, value: noindex }
+      - { path: /*, name: Referrer-Policy, value: no-referrer }
+      - { path: /*, name: X-Frame-Options, value: DENY }
+      - { path: /data/*, name: Cache-Control, value: no-cache }

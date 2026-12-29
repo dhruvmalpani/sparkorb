@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sparkorb</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://api.github.com https://generativelanguage.googleapis.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b5d3b'/%3E%3Cpath d='M7 13h18l-2 12H9zM11 13l5-7 5 7' fill='none' stroke='%23ffd75e' stroke-width='2.5'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Rubik:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1a13);--ink:light-dark(#10231a,#eaf5ee);--soft:light-dark(#4b5f55,#a9c0b3);--line:light-dark(#d5e3da,#26402f);--deep:light-dark(#0b5d3b,#0e3f2a);--on:#fff;--best:light-dark(#d9f5e4,#14482f);--sun:light-dark(#ffd75e,#e9bd3f);--field:light-dark(#fff,#10251a);--bad:light-dark(#a3231c,#ffb0a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif;line-height:1.1;margin:0}
+h2{font-size:26px;font-weight:700}h3{font-size:19px;font-weight:500}p{margin:0}
+.band{padding:28px max(5vw,16px)}.in{max-width:1240px;margin:auto}
+button,input,select{font:inherit;min-height:44px;border-radius:8px}
+button{cursor:pointer;border:1px solid var(--line);background:var(--field);color:var(--ink);padding:8px 16px;font-weight:700}
+input:not([type=checkbox]),select{width:100%;border:1px solid light-dark(#8aa396,#4d6b5a);background:var(--field);color:var(--ink);padding:8px 12px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.soft{color:var(--soft);font-size:14px}[hidden]{display:none!important}
+.go{background:var(--sun);color:#10231a;border:0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--deep);color:var(--on)}
+header .in{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(32px,5vw,48px);max-width:18ch;margin-top:8px}
+header b{font:700 17px Rubik,sans-serif}header p{margin-top:10px;max-width:58ch}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;padding:0 max(5vw,16px);overflow-x:auto}
+nav div{display:flex;gap:4px}nav a{flex:none;padding:14px 12px 11px;color:var(--soft);text-decoration:none;font-weight:700;border-bottom:3px solid transparent}
+nav a[aria-current]{color:var(--ink);border-color:light-dark(#0b5d3b,#6fd6a0)}
+#msg{margin-top:12px;font-weight:600}
+</style>
+<header class="band"><div class="in"><div><b>Sparkorb</b><h1 id="head">This week's shop</h1><p id="sub">Loading your prices…</p></div>
+<div><button class="go" id="check">Check prices now</button><p id="msg" role="status"></p></div></div></header>
+<nav aria-label="Views"><div><a href="#list">Shopping list</a><a href="#deals">Veggie deals</a><a href="#compare">Compare</a><a href="#history">History</a><a href="#leaflet">Add leaflet</a><a href="#items">My items</a></div></nav>
+<style>
+.stores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:36px 32px;margin-top:24px;align-items:start}
+.stores h3{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid light-dark(#0b5d3b,#6fd6a0);padding-bottom:8px;font-size:22px}
+.stores ul,.plain{list-style:none;margin:0;padding:0}
+.stores li{border-bottom:1px solid var(--line)}
+.stores label{display:grid;grid-template-columns:28px 1fr auto;gap:0 12px;padding:12px 0;cursor:pointer;min-height:44px}
+.stores input{width:24px;height:24px;min-height:0;margin:1px 0 0;accent-color:#0b7a4b}
+.stores strong{font-weight:700}.stores .pr{font:700 18px Rubik,sans-serif;text-align:right}
+.stores .pr small{display:block;font:14px "Nunito Sans",sans-serif;color:var(--soft)}
+.done strong,.done .pr{text-decoration:line-through;opacity:.6}
+.tip{display:inline-block;background:light-dark(#fff0bd,#4a3d10);border-radius:4px;padding:1px 7px;font-size:14px;margin-top:4px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.top{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.opt{display:inline-flex;gap:10px;align-items:center;min-height:44px;margin-top:12px;cursor:pointer}.opt input{width:22px;height:22px;min-height:0;accent-color:#0b7a4b}
+.src{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px 32px;font-size:14px}.src li{border-top:1px solid var(--line);padding-top:10px}
+.none{margin-top:40px;border-top:1px solid var(--line);padding-top:24px}.none p{margin-top:8px;max-width:75ch}
+</style>
+<main><section id="v-list" class="band"><div class="in"><div class="top"><h2>Where to buy what</h2><div class="seg" id="trip" role="group" aria-label="Number of stores"><button data-n="4">Cheapest everywhere</button><button data-n="2">Two stores</button><button data-n="1">One store</button></div></div><label class="opt"><input type="checkbox" id="app"> Use Lidl Plus and other app prices</label><div class="stores" id="stores"></div><div class="none" id="none"></div><ul class="src" id="src" aria-label="Where the prices come from"></ul></div></section>
+<style>
+.dl{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 32px}
+.dl li{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:14px 0;border-bottom:1px solid var(--line);align-content:start}
+.dl .pr{font:700 20px Rubik,sans-serif;text-align:right}.dl .pr small{display:block;font:14px "Nunito Sans",sans-serif;color:var(--soft)}
+.dl .tag{grid-column:1/-1;font-size:14px;font-weight:700}.low{color:light-dark(#0b6b43,#7fe0ae)}.no{color:var(--bad)}
+.links a{color:inherit;font-weight:700;display:inline-block;padding:10px 20px 10px 0}
+</style>
+<section id="v-deals" class="band" hidden><div class="in"><h2>Vegetarian deals this week</h2><p class="soft" style="margin-top:8px;max-width:75ch" id="dsum"></p>
+<div class="row" style="max-width:820px"><label>Show<select id="dkind"><option value="all">All vegetarian offers</option><option value="low">Real savings only</option><option value="plant">Tofu, veggie and vegan products</option><option value="fresh">Dairy, fruit and vegetables</option><option value="snack">Sweets and snacks</option></select></label><label>Store<select id="dstore"><option value="">All stores</option><option>Lidl</option><option>Aldi Süd</option><option>Edeka</option><option>Rewe</option></select></label><label>Search<input id="dq" type="search" placeholder="Käse"></label></div>
+<ul class="dl" id="dlist"></ul>
+</div></section>
+<style>
+.scroll{overflow-x:auto;margin-top:20px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}thead th{font-family:Rubik,sans-serif;border-bottom-width:3px}
+td small{display:block;color:var(--soft);font-size:14px}.best{background:var(--best)}tr.g th{padding-top:26px;font:500 19px Rubik,sans-serif}
+@media(max-width:640px){table{font-size:15px}.stack thead{display:none}.stack tr{display:block;padding-block:10px}.stack td,.stack th{border:0;padding:4px 8px}.stack tr{border-bottom:1px solid var(--line)}.stack th{display:block}.stack td{display:grid;grid-template-columns:90px 1fr}.stack td::before{content:attr(data-l);font-weight:700;grid-row:span 2}.stack td:empty{display:none}}
+</style>
+<section id="v-compare" class="band" hidden><div class="in"><h2>All four stores side by side</h2><p class="soft" style="margin-top:8px;max-width:75ch">Lowest price per kg, litre or piece in each store today. The cheapest is shaded when at least two stores have a price. An empty cell means the item is not on offer there. Own brands usually cost about the same in all four stores, so Aldi's price is a fair guess for those cells.</p><div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Lidl</th><th>Aldi Süd</th><th>Edeka</th><th>Rewe</th></tr></thead><tbody id="cmp"></tbody></table></div></div></section>
+<style>
+#chart{width:100%;height:260px;display:block;margin-top:20px}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px;align-items:end;margin-top:16px}
+.row label{font-weight:700;font-size:15px;display:grid;gap:4px}
+.plain li{display:flex;gap:12px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:48px}
+</style>
+<section id="v-history" class="band" hidden><div class="in"><div class="top"><h2>Price history</h2><button id="csv">Download history (CSV)</button></div>
+<div class="row"><label>Item<select id="hitem"></select></label><p id="hsum" class="soft"></p></div><svg id="chart" role="img" aria-label="Lowest unit price at each check"></svg>
+<h3 style="margin-top:36px">Saved checks</h3><ul class="plain" id="checks" style="margin-top:8px"></ul></div></section>
+<style>
+.rev{list-style:none;margin:16px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:0 32px}.rev label{display:grid;grid-template-columns:28px 1fr auto;gap:0 12px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}.rev input{width:22px;height:22px;min-height:0;accent-color:#0b7a4b}
+input[type=file]{padding:9px 12px}progress{width:100%;max-width:820px;height:12px;margin-top:16px;accent-color:#0b7a4b;display:block}.links a{color:inherit;font-weight:700;display:inline-block;padding:10px 20px 10px 0}
+</style>
+<section id="v-leaflet" class="band" hidden><div class="in"><h2>Add a leaflet</h2><p class="soft" style="margin-top:8px;max-width:75ch">Edeka does not allow programs to read its leaflets, so save the PDF yourself once a week and add it here. Photos and screenshots of the pages work too, for any store.</p>
+<p class="links"><a href="https://www.edeka.de/" target="_blank" rel="noopener">Open edeka.de and choose your branch</a></p>
+<form id="fl"><div class="row" style="max-width:820px"><label>Store<select id="lstore"><option selected>Edeka</option><option>Lidl</option><option>Aldi Süd</option><option>Rewe</option></select></label><label>Valid from<input id="lfrom" type="date" required></label><label>Valid to<input id="lto" type="date" required></label></div>
+<div class="row" style="max-width:820px"><label>Leaflet (PDF or pictures)<input id="lfile" type="file" accept="application/pdf,image/*" multiple required></label><button class="go" id="lgo">Read leaflet</button></div></form>
+<progress id="lbar" hidden></progress><p id="lmsg" role="status" style="margin-top:12px;font-weight:600"></p>
+<div id="lrev" hidden><ul class="rev" id="llist"></ul><button class="go" id="lsave">Save these offers</button></div>
+<form id="fg" style="margin-top:36px;border-top:1px solid var(--line);padding-top:24px"><h3>Google key for reading leaflets</h3><p class="soft" style="margin-top:8px;max-width:75ch" id="gstate"></p><div class="row" style="max-width:820px"><label>Gemini API key<input id="gkey" type="password" autocomplete="off"></label><button>Save key on this device</button><button type="button" id="gout" hidden>Remove key</button></div></form></div></section>
+<section id="v-items" class="band" hidden><div class="in two"><div><h2>Items I buy</h2><ul class="plain" id="ilist" style="margin-top:16px"></ul>
+<form id="fi"><h3 style="margin-top:28px">Add an item</h3><div class="row"><label>Name<input id="iname" required maxlength="40" placeholder="Paneer"></label><label>German word to search<input id="iq" required maxlength="40" placeholder="Grillkäse"></label><button class="go">Add item</button></div><p class="soft" style="margin-top:8px">It gets a price at the next check.</p></form></div>
+<div><h2>Prices I add</h2><p class="soft" style="margin-top:8px">For everyday prices the page cannot see, such as fresh vegetables from a receipt. Each one counts in the comparison for 60 days.</p>
+<form id="fp"><div class="row"><label>Item<select id="pitem"></select></label><label>Store<select id="pstore"><option>Lidl</option><option>Aldi Süd</option><option selected>Edeka</option><option>Rewe</option></select></label><label>Price in €<input id="pprice" required inputmode="decimal" placeholder="0,89"></label><label>Pack size<input id="psize" required inputmode="decimal" placeholder="500"></label><label>Unit<select id="punit"><option>g</option><option>kg</option><option>ml</option><option>l</option><option value="Stk">piece</option></select></label><button class="go">Save price</button></div><p id="perr" role="alert" style="color:var(--bad);margin-top:8px"></p></form><ul class="plain" id="plist" style="margin-top:16px"></ul></div></div><div class="in" style="margin-top:40px;border-top:1px solid var(--line);padding-top:24px"><h2>Connect this device</h2><p class="soft" style="margin-top:8px;max-width:75ch" id="cstate"></p><form id="fc"><div class="row" style="max-width:820px"><label>GitHub token<input id="ctoken" type="password" autocomplete="off" placeholder="github_pat_…"></label><button>Connect</button><button type="button" id="cout" hidden>Disconnect</button></div></form></div></section></main>
+<style>footer{border-top:1px solid var(--line)}footer p{max-width:85ch}</style>
+<footer class="band"><div class="in"><p class="soft">Prices come from aldi-sued.de, rewe.de and the Lidl and Edeka leaflets, and can differ in your branch. Leaflet pages are read by an AI, which can misread a price, so trust the shelf label. The vegetarian filter works from product names, so check the pack for gelatine, meat stock and animal rennet (Lab) in hard cheese.</p></div></footer>
+<script type="module" src="app.js"></script>
+</body></html>
