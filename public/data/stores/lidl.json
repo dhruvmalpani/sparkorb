@@ -57,5 +57,7 @@
 {"store":"Lidl","name":"Milram Käsescheiben XXL","note":"260 g","cat":"kuehlung","price":2.22,"old":3.39,"unitPrice":8.54,"unit":"kg","from":"2027-01-02","to":"2027-01-02","kind":"offer"},
 {"store":"Lidl","name":"Milbona Haltbare Vollmilch","note":"12 x 1 l","cat":"kuehlung","price":9,"old":11.4,"unitPrice":0.75,"unit":"l","from":"2027-01-02","to":"2027-01-02","kind":"offer"}
 ],
-"warning": "Test data: 13 pages read by hand on 29 Dec. The first check replaces it."
+"warning": "Test data: 13 pages read by hand on 29 Dec. The first check replaces it.",
+"error": "No Google key yet, so the leaflet can’t be read",
+"tried": "2026-12-29"
 }

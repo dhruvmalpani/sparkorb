@@ -119,5 +119,7 @@
 {"store":"Rewe","name":"Glücksklee mit Stecker 1","note":"der Klassiker für Silvester, im 9 cm Topf, je Bund","cat":"freizeit-und-mode","price":1.99,"from":"2026-12-28","to":"2027-01-02","kind":"offer"},
 {"store":"Rewe","name":"Glücksklee 1","note":"in passendem Zinktopf, je Topf","cat":"freizeit-und-mode","price":2.79,"from":"2026-12-28","to":"2027-01-02","kind":"offer"},
 {"store":"Rewe","name":"Primel 1","note":"versch. Farben, große Pflanze, je Topf","cat":"freizeit-und-mode","price":1.11,"from":"2026-12-28","to":"2027-01-02","kind":"offer"}
-]
+],
+"error": "www.rewe.de answered 403",
+"tried": "2026-12-29"
 }
